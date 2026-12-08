@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian by Matter · Eight Experts Run</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500&family=Poppins:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.9.0/mapbox-gl.css">
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.9.0/mapbox-gl.js"></script>
+<script>
+/* ===== Paste your Mapbox public token (starts with pk.) between the quotes. =====
+   Restrict it to your GitHub Pages URL in your Mapbox account. Without a token the
+   Monash and Huntington Beach tabs show the built-in schematic instead of the map. */
+var MAPBOX_TOKEN = "pk.eyJ1IjoibWF0dGVyY2l0eSIsImEiOiJjbTg4ZXpncjUwbXVoMmpvbWs3eXF5a2k1In0.LzvOSr7fDoRx3cNL63ubPg";
+</script>
+<style>
+:root{--bg:#081B2C;--panel:#0D2A44;--line:#1E4466;--ink:#EEF4FA;--soft:#9DB7D1;--teal:#3E8DD6;--brand:#175787;--pink:#F288DE;--warn:#F2B441;
+--display:"Newsreader",Georgia,serif;--body:"Poppins",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(23,87,135,.55),transparent 60%),var(--bg);color:var(--ink);font:400 15px/1.55 var(--body);min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 40px;display:flex;flex-direction:column;gap:18px}
+h1,h2{margin:0;text-wrap:balance}button{font:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;font:500 30px/1 var(--display);color:#fff}
+.brand svg{height:.68em;width:auto;margin-right:.35em;display:block}
+.lockup{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.by{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--soft);font:500 13px/1 var(--body);padding-left:14px;border-left:1px solid var(--line)}
+.by img{height:20px;width:auto;display:block}
+.by:hover{color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{background:transparent;color:var(--soft);border:1px solid var(--line);border-radius:3px;padding:8px 14px;cursor:pointer;font:500 14px/1 var(--body)}
+.tabs button{border-radius:999px}
+.tabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.tabs button:hover{border-color:var(--teal)}
+.intro{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between}
+h1{font:600 clamp(22px,3.4vw,34px)/1.12 var(--body);letter-spacing:-.01em;max-width:26ch}
+h1 span{color:#6FB2EE}
+.lede{color:var(--soft);max-width:62ch;margin:6px 0 0}
+.sim{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--warn);padding:5px 8px;border-radius:2px;display:inline-block}
+</style>
+<header class="top">
+  <div class="lockup"><div class="brand"><svg viewBox="24 30 68 67" aria-hidden="true"><rect x="24" y="30" width="68" height="14" rx="3.5" fill="#34CFD0"/><rect x="24" y="56.5" width="48.96" height="14" rx="3.5" fill="#1499BE"/><rect x="24" y="83" width="29.92" height="14" rx="3.5" fill="#0E7FB8"/></svg>Meridian</div><a class="by" href="https://watermatters.ai" aria-label="Meridian by Matter Water"><span>by</span><img src="data:image/png;base64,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" alt="Matter"></a></div>
+  <nav class="tabs" role="tablist" aria-label="Runs">
+    <button role="tab" id="t-concept" aria-selected="true">Concept run</button>
+    <button role="tab" id="t-monash" aria-selected="false">City of Monash</button>
+    <button role="tab" id="t-california" aria-selected="false">California compliance</button>
+  </nav>
+</header>
+<div class="intro">
+  <div>
+    <h1 id="h1">An empty catchment. Eight experts. <span>One model.</span></h1>
+    <p class="lede" id="lede">A simulated run of the Mixture-of-Experts design ahead of one storm. Each expert reads the same StormPuck network, posts to one shared channel, and the governor turns it into a single service list that staff approve.</p>
+  </div>
+  <span class="sim">Simulation · invented data</span>
+</div>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.stat b{display:block;font:500 24px/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--soft)}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section class="stats" id="stats" aria-label="Run counters">
+  <div class="stat"><b>48</b><span>pits baselined</span></div><div class="stat"><b>13</b><span>flags raised</span></div><div class="stat"><b>1</b><span>flag withdrawn</span></div><div class="stat"><b>8</b><span>jobs on the list</span></div><div class="stat"><b>1</b><span>staff sign-off</span></div>
+</section>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.stage{grid-template-columns:1fr}}
+.model,.chan{background:var(--panel);border:1px solid var(--line);border-radius:4px;min-width:0}
+.model{padding:10px;display:flex;flex-direction:column;gap:8px}
+canvas{width:100%;height:auto;display:block}
+.viz{position:relative}
+#map{width:100%;aspect-ratio:16/14;border-radius:3px;overflow:hidden}
+#map[hidden],canvas[hidden]{display:none}
+.mlab{font:500 11px/1 "Poppins",sans-serif;padding:4px 7px;border:1px solid;border-radius:3px;background:rgba(8,27,44,.85);white-space:nowrap;pointer-events:none;letter-spacing:.02em}
+.maphint{font:400 11px/1.4 var(--mono);color:var(--soft);padding:0 6px}
+.maphint[hidden]{display:none}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;color:var(--soft);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+.foot img{height:16px;width:auto;display:block}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;padding:0 6px;font:400 11px/1.4 var(--mono);color:var(--soft)}
+.key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:7px 12px;cursor:pointer}
+.ctl button:hover{border-color:var(--teal)}
+.ctl .go{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}
+.ctl output{font:400 12px/1 var(--mono);color:var(--soft);margin-left:auto}
+.checks{list-style:none;margin:0;padding:0 6px;display:flex;flex-direction:column;font:400 12px/1.3 var(--mono)}
+.checks li{display:grid;grid-template-columns:16px 1fr auto;gap:8px;padding:5px 0;border-top:1px solid var(--line);color:var(--soft)}
+.checks li i{font-style:normal;color:var(--line)}.checks li.ok{color:var(--ink)}.checks li.ok i{color:#7EE2A8}
+.checks li em{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums}
+.verdict{display:flex;justify-content:space-between;gap:10px;padding:8px 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:500 12px/1 var(--mono);letter-spacing:.08em}
+.verdict span{color:#7EE2A8}
+.agents{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:8px 0 4px}
+.ex{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.35;transition:opacity .3s;min-width:0}
+.ex.on{opacity:1}.ex i{width:18px;height:18px;border-radius:50%;display:block}
+.ex.now i{box-shadow:0 0 0 3px var(--panel),0 0 0 5px currentColor}
+.ex span{font:500 9px/1.1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:center;overflow-wrap:anywhere}
+.chan{display:flex;flex-direction:column;max-height:940px}
+.chan h2{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding:12px 14px;border-bottom:1px solid var(--line)}
+.log{list-style:none;margin:0;padding:8px 14px 14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;flex:1}
+.log li{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px}
+.log li[hidden]{display:none}
+.tag{font:500 11px/1 var(--mono);padding:4px 6px;border-radius:2px;color:var(--bg);align-self:start;white-space:nowrap}
+.who{font:500 12px/1.3 var(--mono);color:var(--soft)}
+.log p{margin:0;grid-column:2}
+.log li.now p{color:#fff}.log li.now{border:1px solid rgba(62,141,214,.6);background:rgba(62,141,214,.10);border-radius:4px;margin:0 -8px;padding:6px 8px}
+</style>
+<section class="stage">
+  <div class="model">
+    <div class="viz" id="viz">
+      <canvas id="cv" width="640" height="600" role="img" aria-label="Model of the simulated catchment with each expert's findings drawn on it"></canvas>
+      <div id="map" hidden role="region" aria-label="Map of simulated pits on a real basemap"></div>
+    </div>
+    <p class="maphint" id="maphint" hidden>Showing the schematic. Add a Mapbox token to see this run on the live 3D map.</p>
+    <div class="key" id="key"></div>
+    <ol class="checks" id="checks" aria-label="Checks on the run"></ol>
+    <div class="verdict"><b id="v-l">LIST APPROVED</b><span id="v-r">1 FLAG WITHDRAWN</span></div>
+    <div class="agents" id="legend" aria-label="The eight experts"></div>
+    <div class="ctl">
+      <button class="go" id="play">Play from empty</button>
+      <button id="back" aria-label="Previous step">Back</button>
+      <button id="next" aria-label="Next step">Next</button>
+      <output id="pos">Step 16 of 16</output>
+    </div>
+  </div>
+  <div class="chan">
+    <h2>Shared channel</h2>
+    <ol class="log" id="log"></ol>
+  </div>
+</section>
+
+<style>
+.out{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.out{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px;min-width:0}
+.card h2{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.jobs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.jobs li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.jobs li:first-child{border-top:0}
+.jobs .n{font:500 14px/1.5 var(--mono);color:var(--teal)}
+.jobs small{display:block;color:var(--soft);font-size:12.5px}
+.more{color:var(--soft);font-size:13px;margin:8px 0 0}
+.gate{display:flex;align-items:center;gap:8px;margin-top:10px;font:500 12px/1.2 var(--mono)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--warn);flex:none}.gate.ok .dot{background:#7EE2A8}
+.card p{margin:0 0 8px;color:var(--soft);font-size:14px;max-width:60ch}.card p b{color:var(--ink);font-weight:600}
+.card a{color:var(--teal)}
+.rule{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 10px}
+.rule th{text-align:left;font:500 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding:0 8px 6px 0}
+.rule td{vertical-align:top;padding:7px 8px 7px 0;border-top:1px solid var(--line);color:var(--ink)}
+.rule td+td{color:var(--soft)}
+</style>
+<section class="out">
+  <div class="card">
+    <h2>StormPilot service list</h2>
+    <ol class="jobs" id="jobs"></ol>
+    <p class="more" id="more"></p>
+    <div class="gate" id="gate"><span class="dot"></span><span id="gate-t">Approved by duty officer. Dispatched.</span></div>
+  </div>
+  <div class="card">
+    <h2 id="notes-h">What this run shows</h2>
+    <div id="notes"></div>
+  </div>
+</section>
+
+<footer class="foot"><span>Meridian is a Matter product · Simulation with invented data</span><a href="https://watermatters.ai"><img src="data:image/png;base64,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" alt="Matter"></a></footer>
+
+</div>
+<script>
+(function(){
+var EX={E1:["Baseline Hydrologist","Learns what normal looks like at each pit","#9FB6C6"],E2:["Storm Event Analyst","Reads the forecast against the network","#6FA8FF"],E3:["Blockage Detector","Finds screens and sumps filling with debris","#F2B441"],E4:["Tidal and Backwater","Separates tide effects from rainfall","#34CFD0"],E5:["Sediment and Turbidity","Tracks sediment build-up","#C8956B"],E6:["Convective Flash","Spots where short bursts pond first","#F288DE"],E7:["Infrastructure Failure","Flags assets behaving abnormally","#FF6B5E"],E8:["Multi-Asset Correlator","Governor: correlates, ranks, cross-checks","#7EE2A8"],SYS:["Model","","#5E7F95"],DO:["Duty officer","Agency staff","#FFFFFF"]};
+var J={p18:["Pit 18","Screen 68% full, under the rain cell, outfall tide-locked. Clean before the tide turns."],p34:["Pit 34","Low point below pit 18. Clear the grate."],p36:["Pit 36","72% full, mostly sediment. Clean."],pipe:["Pipe 21 to 29","Drains slower than baseline. Camera inspection."],p29:["Pit 29","55% full. Clean."],p7:["Pit 7","Flat reading for nine days. Sensor check, not a clean."],p5:["Pit 5","41% full. Next routine round."],p12:["Pit 12","35% full. Next routine round."],p44:["Pit 44","80% full. Clean."]};
+var EVA=[
+["SYS","Catchment model loaded: 48 pits, 8 laterals, 1 trunk main, 1 tidal outfall. No readings interpreted yet.",function(s){}],
+["E1","Baseline set for all 48 pits from the last 90 days. Dry-weather level and daily pattern stored per pit.",function(s,k){s.base=k}],
+["E3","Six pits above 30% full: 44 (80%), 36 (72%), 18 (68%), 29 (55%), 5 (41%), 12 (35%).",function(s,k){s.blk={44:80,36:72,18:68,29:55,5:41,12:35};s.blkAt=k}],
+["E5","Sediment makes up most of the fill at 36 and 27. Pit 9 is trending up.",function(s,k){s.sed=[36,27,9];s.sedAt=k}],
+["E7","The pipe between pits 21 and 29 has drained slower than its baseline in the last three events. Pit 7 has read flat for nine days.",function(s,k){s.assetAt=k}],
+["E8","First ranking by fill and condition: 44, 36, 18, pipe 21 to 29, 29, 5, 12.",function(s,k){s.rank=["p44","p36","p18","pipe","p29","p5","p12"]}],
+["E2","Forecast update: a rain cell crosses the north-west of the catchment in about six hours. Laterals A to C sit under it.",function(s,k){s.stormAt=k}],
+["E6","A short, intense burst is likely inside that cell. The low points at pits 34 and 42 pond first.",function(s,k){s.flashAt=k}],
+["E4","High tide peaks in the same window. The outfall will be tide-locked and the trunk backs up as far as pit 44.",function(s,k){s.tideAt=k}],
+["E4","To E3: the 80% reading at pit 44 is backwater from the last two tides. There is no debris signature. Withdraw the blockage flag.",function(s,k){s.focus=44}],
+["E3","Agreed. Flag on pit 44 withdrawn. The reading stays on record as tidal.",function(s,k){delete s.blk[44];s.wdAt=k;s.rank=s.rank.filter(function(x){return x!=="p44"})}],
+["E2","To E8: with the outfall locked, lateral B has nowhere to drain. Pit 18 surcharges first if its screen stays 68% full.",function(s,k){s.focus=18}],
+["E8","Re-ranked. Pit 18 moves from third to first and pit 34 is added below it. Crew B rerouted to lateral B before the tide turns.",function(s,k){s.rank=["p18","p34","p36","pipe","p29","p5","p12"];s.topAt=k}],
+["E8","Cross-check before release: pit 7 cannot be listed as clear on a flat reading. Added as a sensor check.",function(s,k){s.rank=["p18","p34","p36","pipe","p29","p7","p5","p12"];s.focus=7}],
+["E8","Service list ready: 8 jobs. Holding for staff sign-off. No public alert drafted; thresholds not met.",function(s,k){s.hold=true;s.focus=0}],
+["DO","Reviewed. Approved as listed. Dispatch to StormPilot.",function(s,k){s.signed=true}]
+];
+
+var $=function(id){return document.getElementById(id)};
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pad(n){return("00"+n).slice(-3)}
+var cur=0,t=1,playing=false,t0=0,DUR=2800,sc=null,N=0;
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var cv=$("cv"),g=cv.getContext("2d"),W=640,H=600,OX=270,OY=110,DZ=-120;
+function P(i,j,z){return[OX+(i-j)*42,OY+(i+j)*21-(z||0)]}
+function path(pts,close){g.beginPath();pts.forEach(function(p,n){n?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});if(close)g.closePath()}
+function line(a,b){g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+function quad(i0,j0,i1,j1,z){return[P(i0,j0,z),P(i1,j0,z),P(i1,j1,z),P(i0,j1,z)]}
+function ij(id){return[(id-1)%8,Math.floor((id-1)/8)]}
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function al(at){return at===undefined||at<0||at>cur?0:at<cur?1:ease(t)}
+function label(txt,p,col,dx,dy){g.font="500 11px 'IBM Plex Mono',monospace";var w=g.measureText(txt).width+8,x=p[0]+(dx===undefined?9:dx),y=p[1]+(dy===undefined?-18:dy);
+ g.fillStyle="rgba(8,27,44,.88)";g.fillRect(x,y,w,16);g.strokeStyle=col;g.lineWidth=1;g.strokeRect(x+.5,y+.5,w-1,15);g.fillStyle=col;g.fillText(txt,x+4,y+12)}
+function cap(txt,x,y,col){g.font="500 10px 'IBM Plex Mono',monospace";g.fillStyle=col||"rgba(159,182,198,.8)";g.fillText(txt.toUpperCase(),x,y)}
+function dot(x,y,r,col){g.beginPath();g.arc(x,y,r,0,6.3);g.fillStyle=col;g.fill()}
+function ring(x,y,r,col,w){g.beginPath();g.arc(x,y,r,0,6.3);g.strokeStyle=col;g.lineWidth=w||1.5;g.stroke()}
+function cross(x,y,a){g.strokeStyle="rgba(255,107,94,"+a+")";g.lineWidth=2;line([x-5,y-5],[x+5,y+5]);line([x-5,y+5],[x+5,y-5])}
+function rgba(hex,a){var n=parseInt(hex.slice(1),16);return"rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+","+a+")"}
+var HT=[];for(var c=0;c<35;c++){HT.push(8+((c*37+11)%19))}
+function drawA(s){var a,i,j,p,q;g.clearRect(0,0,W,H);g.lineCap="round";
+ a=al(s.tideAt);path(quad(8.2,3.2,10,6.6,DZ),1);g.fillStyle="rgba(52,207,208,"+(0.10+0.22*a)+")";g.fill();g.strokeStyle="rgba(52,207,208,.45)";g.lineWidth=1;g.stroke();
+ g.font="400 11px 'IBM Plex Mono',monospace";g.fillStyle="rgba(159,182,198,.9)";p=P(9.1,6.6,DZ);g.fillText(a>0.5?"tide in":"outfall",p[0]-22,p[1]+16);
+ path(quad(-.5,-.5,7.5,5.5,DZ),1);g.fillStyle="rgba(10,51,80,.55)";g.fill();g.strokeStyle="rgba(31,76,107,.9)";g.stroke();
+ var lit=s.base>=0?al(s.base):0;g.strokeStyle="rgba(159,182,198,"+(0.28+0.37*lit)+")";g.lineWidth=2.2;
+ for(i=0;i<8;i++){line(P(i,0,DZ),P(i,5,DZ))}g.lineWidth=3.4;line(P(0,5,DZ),P(8.3,5,DZ));
+ if(a>0){g.strokeStyle="rgba(52,207,208,"+(0.9*a)+")";g.lineWidth=4.2;line(P(3,5,DZ),P(8.3,5,DZ));g.lineWidth=2.6;for(i=3;i<8;i++){line(P(i,4.35,DZ),P(i,5,DZ))}
+  label("backwater to pit 44",P(5.4,5,DZ),"#34CFD0",-40,10)}
+ a=al(s.assetAt);if(a>0){g.strokeStyle="rgba(255,107,94,"+a+")";g.lineWidth=3.2;g.setLineDash([5,5]);line(P(4,2,DZ),P(4,3,DZ));g.setLineDash([]);label("slow pipe 21-29",P(4,2.5,DZ),"#FF6B5E",10,-6)}
+ g.fillStyle="rgba(159,182,198,.7)";g.font="400 10px 'IBM Plex Mono',monospace";
+ g.strokeStyle="rgba(159,182,198,.13)";g.lineWidth=1;for(j=0;j<6;j++)for(i=0;i<8;i++){line(P(i,j,0),P(i,j,DZ))}
+ path(quad(-.5,-.5,7.5,5.5,0),1);g.fillStyle="rgba(8,27,44,.35)";g.fill();g.strokeStyle="rgba(31,76,107,.9)";g.stroke();
+ g.strokeStyle="rgba(159,182,198,.2)";for(i=0;i<8;i++){line(P(i,-.5),P(i,5.5))}g.fillStyle="rgba(159,182,198,.85)";g.font="500 10px 'IBM Plex Mono',monospace";for(i=0;i<8;i++){p=P(i,-.5);g.fillText("ABCDEFGH"[i],p[0]-3,p[1]-7)}for(j=0;j<6;j++){line(P(-.5,j),P(7.5,j))}
+ for(j=0;j<5;j++)for(i=0;i<7;i++){var h=HT[j*7+i],b=quad(i+.2,j+.2,i+.8,j+.8,0),tp=quad(i+.2,j+.2,i+.8,j+.8,h);
+  g.fillStyle="rgba(120,180,205,.05)";g.strokeStyle="rgba(120,180,205,.22)";
+  path([b[3],b[2],tp[2],tp[3]],1);g.fill();g.stroke();path([b[1],b[2],tp[2],tp[1]],1);g.fill();g.stroke();path(tp,1);g.fill();g.stroke()}
+ a=al(s.flashAt);if(a>0){[34,42].forEach(function(id){var c=ij(id);path(quad(c[0]-.32,c[1]-.32,c[0]+.32,c[1]+.32,0),1);g.fillStyle="rgba(242,136,222,"+(0.35*a)+")";g.fill();g.strokeStyle="rgba(242,136,222,"+a+")";g.lineWidth=1.4;g.stroke()});
+  label("ponds first",P(1,5,0),"#F288DE",-86,4)}
+ for(var id=1;id<=48;id++){var c=ij(id);p=P(c[0],c[1],0);var on=s.base<0?0:(s.base<cur?1:(id<=48*t?1:0));
+  g.beginPath();g.ellipse(p[0],p[1],5,2.6,0,0,6.3);g.fillStyle=on?"#9FB6C6":"#35566D";g.fill()}
+ a=al(s.blkAt);Object.keys(s.blk).forEach(function(id){var c=ij(+id);p=P(c[0],c[1],0);g.strokeStyle="rgba(242,180,65,"+a+")";g.lineWidth=2;g.beginPath();g.ellipse(p[0],p[1],10,5.2,0,0,6.3);g.stroke();
+  if(a>0.5)label(id+" · "+s.blk[id]+"%",p,"#F2B441")});
+ if(s.wdAt>=0){p=P(3,5,0);label("44 · tidal, flag withdrawn",p,"#34CFD0",9,6)}
+ a=al(s.sedAt);s.sed.forEach(function(id){var c=ij(id);p=P(c[0],c[1],0);g.fillStyle="rgba(200,149,107,"+a+")";g.fillRect(p[0]-3,p[1]-13,6,9);if(a>0.5&&!s.blk[id])label(id+" · sediment",p,"#C8956B")});
+ a=al(s.assetAt);if(a>0){p=P(6,0,0);g.strokeStyle="rgba(255,107,94,"+a+")";g.lineWidth=2;line([p[0]-6,p[1]-5],[p[0]+6,p[1]+5]);line([p[0]-6,p[1]+5],[p[0]+6,p[1]-5]);label("7 · flat 9 days",p,"#FF6B5E")}
+ a=al(s.stormAt);if(a>0){var z=74,cl=quad(-.45,-.45,2.55,3.55,z),gr=quad(-.45,-.45,2.55,3.55,0);g.strokeStyle="rgba(111,168,255,"+(0.35*a)+")";g.lineWidth=1;g.setLineDash([3,5]);for(i=0;i<4;i++){line(cl[i],gr[i])}g.setLineDash([]);
+  path(cl,1);g.fillStyle="rgba(111,168,255,"+(0.16*a)+")";g.fill();g.strokeStyle="rgba(111,168,255,"+(0.9*a)+")";g.lineWidth=1.5;g.stroke();
+  g.strokeStyle="rgba(111,168,255,"+(0.35*a)+")";g.lineWidth=1;for(i=0;i<6;i++){line(P(-.45+i*.6,-.45,z),P(-.45+i*.6,3.55,z))}
+  label("rain cell · about 6 h",cl[0],"#6FA8FF",-66,10)}
+ if(s.focus){var f=ij(s.focus);p=P(f[0],f[1],0);var r=13+3*Math.sin(Date.now()/260);g.strokeStyle="#fff";g.lineWidth=1.5;g.beginPath();g.ellipse(p[0],p[1],r,r*.52,0,0,6.3);g.stroke()}
+ a=al(s.topAt);if(a>0){p=P(1,2,0);g.fillStyle="rgba(126,226,168,"+a+")";g.beginPath();g.arc(p[0]-16,p[1]-9,9,0,6.3);g.fill();g.fillStyle="#081B2C";g.font="600 12px 'IBM Plex Mono',monospace";g.fillText("1",p[0]-19.5,p[1]-5)}
+ g.fillStyle="rgba(159,182,198,.75)";g.font="400 10px 'IBM Plex Mono',monospace";p=P(-.5,5.5,0);g.fillText("street level",p[0]-4,p[1]+14);p=P(-.5,5.5,DZ);g.fillText("drain network",p[0]-4,p[1]+14);
+}
+
+
+var SUB=[["Chadstone",90,170],["Ashwood",150,105],["Mount Waverley",265,150],["Glen Waverley",415,165],["Wheelers Hill",525,270],["Mulgrave",480,400],["Notting Hill",335,325],["Clayton",275,440],["Oakleigh",120,295],["Oakleigh East",205,345],["Huntingdale",185,425],["Hughesdale",85,380],["Oakleigh South",175,505]];
+var SCK=[[335,205],[250,218],[170,236],[60,252]],DCK=[[590,120],[602,300],[594,480]],GCK=[[72,62],[52,150],[46,228]];
+function segd(px,py,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],u=((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy);u=Math.max(0,Math.min(1,u));return Math.hypot(px-a[0]-u*dx,py-a[1]-u*dy)}
+function pld(px,py,pl){var d=1e9;for(var i=0;i<pl.length-1;i++)d=Math.min(d,segd(px,py,pl[i],pl[i+1]));return d}
+var MP=(function(){var r=rng(7),out=[],id=0;SUB.forEach(function(sb,k){var n=k?23:24;for(var i=0;i<n;i++){id++;var x=sb[1]+(r()+r()+r()-1.5)*52,y=sb[2]+(r()+r()+r()-1.5)*42;
+ var f=r()<0.13?50+r()*40:5+r()*30;out.push({id:id,sub:sb[0],x:x,y:y,fill:Math.round(f),sed:r()<0.25,low:r()<0.07,flat:false,bw:false,job:0,cd:pld(x,y,SCK)})}});
+ [41,150,262].forEach(function(i){out[i].flat=true});
+ out.filter(function(p){return p.fill>50&&!p.flat}).sort(function(a,b){return a.cd-b.cd}).slice(0,2).forEach(function(p){p.bw=true});
+ out.forEach(function(p){p.e=Math.max(0.15,Math.min(1,1.05-(p.x-60)/420));p.s0=p.e*(0.5+(p.bw?15:p.fill)/100)+(p.low?0.2:0)});return out})();
+var MJ=MP.filter(function(p){return!p.flat&&p.s0>0.8}).sort(function(a,b){return b.s0-a.s0}).slice(0,24);MJ.forEach(function(p,i){p.job=i+1});
+var MFLAG=MP.filter(function(p){return p.fill>50&&!p.flat}),MSED=MFLAG.filter(function(p){return p.sed}),MLOW=MP.filter(function(p){return p.low&&p.e>0.8}),MFLAT=MP.filter(function(p){return p.flat}),MBW=MP.filter(function(p){return p.bw});
+MP.forEach(function(p){p.sur0=!p.flat&&(p.s0>1||p.low&&p.e>0.9);p.sur1=!p.flat&&(!p.job&&p.s0>1||p.low&&p.e>0.9)});var MWO=MP.filter(function(p){return p.sur0}).length,MW=MP.filter(function(p){return p.sur1}).length;
+var MTOP=(function(){var c={},b="";MFLAG.forEach(function(p){c[p.sub]=(c[p.sub]||0)+1;if(!b||c[p.sub]>c[b])b=p.sub});return b})();
+function ids(a){return a.map(function(p){return pad(p.id)}).join(a.length>2?", ":" and ")}
+var EVM=[
+["SYS","Model loaded: 300 pits across 13 Monash suburbs. Every reading in this run is simulated.",function(s){}],
+["E1","Baseline set for all 300 pits. Each pit now has its own dry-weather pattern.",function(s,k){s.base=k}],
+["E3",MFLAG.length+" pits are more than half full. "+MTOP+" has the most.",function(s,k){s.blkAt=k}],
+["E5","Sediment makes up most of the load at "+MSED.length+" of them. Those need a vacuum truck, not a hand clean.",function(s,k){s.sedAt=k}],
+["E7","Three sensors have read flat for over a week: pits "+ids(MFLAT)+". Held out of the ranking until checked.",function(s,k){s.assetAt=k}],
+["E2","Forecast: a rain band arrives from the west in about five hours. It is heaviest over Chadstone, Oakleigh, Hughesdale and Huntingdale.",function(s,k){s.stormAt=k}],
+["E6",MLOW.length+" low points sit under the heavy part of the band. They pond first in a short burst.",function(s,k){s.flashAt=k}],
+["E4","To E3: Scotchmans Creek rises with this band. Pits "+ids(MBW)+" read high because the creek backs into their outlets. There is no debris signature.",function(s,k){s.creekAt=k}],
+["E3","Agreed. Both flags withdrawn and logged as creek backwater.",function(s,k){s.wdAt=k}],
+["E8","Ranked all 300 pits by fill, position under the band and low points. "+MJ.length+" cleans go on today's list. The other flagged pits sit outside the heavy band and stay on the routine round.",function(s,k){s.rankAt=k}],
+["E8","Cross-check: the three flat sensors are added as sensor checks, not cleans.",function(s,k){s.chk=true}],
+["E8","List ready: "+(MJ.length+3)+" jobs. Holding for staff sign-off.",function(s,k){s.hold=true}],
+["DO","Reviewed. Approved. Two crews assigned, west first.",function(s,k){s.signed=true}],
+["SYS","Simulated: crews finish the "+MJ.length+" cleans before the band arrives.",function(s,k){s.cleanAt=k}],
+["SYS","Simulated: the band passes. "+MW+" pits surcharge, all low points where the burst exceeds what a clean inlet can take. With no cleans, the same storm surcharges "+MWO+".",function(s,k){s.outAt=k}]];
+function drawM(s){var a,p;g.clearRect(0,0,W,H);g.lineCap="round";g.lineJoin="round";
+ path([[40,120],[110,50],[300,58],[470,80],[578,118],[612,300],[598,480],[470,528],[330,505],[230,562],[120,545],[40,425],[30,250]],1);g.fillStyle="rgba(8,27,44,.55)";g.fill();g.strokeStyle="rgba(31,76,107,1)";g.lineWidth=1.5;g.stroke();
+ a=al(s.stormAt);if(a>0){var gr=g.createLinearGradient(30,0,380,0),k=s.outAt>=0?0.45:1;gr.addColorStop(0,"rgba(111,168,255,"+(0.30*a*k)+")");gr.addColorStop(1,"rgba(111,168,255,0)");g.save();path([[40,120],[110,50],[300,58],[470,80],[578,118],[612,300],[598,480],[470,528],[330,505],[230,562],[120,545],[40,425],[30,250]],1);g.clip();g.fillStyle=gr;g.fillRect(0,0,400,H);g.restore();label(s.outAt>=0?"rain band passed":"rain band · about 5 h",[250,8],"#6FA8FF",0,0)}
+ a=al(s.creekAt);g.strokeStyle="rgba(52,207,208,.45)";g.lineWidth=2;path(DCK);g.stroke();path(GCK);g.stroke();g.strokeStyle="rgba(52,207,208,"+(0.45+0.5*a)+")";g.lineWidth=2+2.5*a;path(SCK);g.stroke();
+ cap("Scotchmans Ck",232,200,"rgba(52,207,208,.9)");cap("Dandenong Ck",530,112,"rgba(52,207,208,.7)");cap("Gardiners Ck",58,50,"rgba(52,207,208,.7)");
+ SUB.forEach(function(b){cap(b[0],b[1]-b[0].length*3.1,b[2]-46,"rgba(159,182,198,.55)")});
+ var lit=s.base>=0,la=al(s.blkAt),sa=al(s.sedAt),fa=al(s.assetAt),lo=al(s.flashAt),wa=al(s.wdAt),ra=al(s.rankAt),ca=al(s.cleanAt),oa=al(s.outAt);
+ MP.forEach(function(p,n){var on=lit&&(s.base<cur||n<300*t);dot(p.x,p.y,2.6,on?"#9FB6C6":"#35566D");
+  if(lo>0&&p.low&&p.e>0.8){g.strokeStyle="rgba(242,136,222,"+lo+")";g.lineWidth=1.4;g.strokeRect(p.x-5.5,p.y-5.5,11,11)}
+  if(p.flat&&fa>0)cross(p.x,p.y,fa);
+  if(p.fill>50&&!p.flat&&la>0){var wd=p.bw&&wa>0;dot(p.x,p.y,4,wd?rgba("#34CFD0",la):rgba("#F2B441",la));if(p.sed&&sa>0&&!wd){g.fillStyle="rgba(200,149,107,"+sa+")";g.fillRect(p.x-2,p.y-11,4,5)}}
+  if(p.job&&ra>0){ring(p.x,p.y,7.5,"rgba(255,255,255,"+ra+")",1.3)}
+  if(p.job&&ca>0){dot(p.x,p.y,4.2,rgba("#7EE2A8",ca))}
+  if(oa>0&&p.sur1){ring(p.x,p.y,8+2*Math.sin(Date.now()/240),"rgba(255,107,94,"+oa+")",2);dot(p.x,p.y,4,rgba("#FF6B5E",oa))}});
+ if(s.creekAt>=0&&s.wdAt<0)MBW.forEach(function(p){ring(p.x,p.y,11+2*Math.sin(Date.now()/260),"#fff",1.5)});
+ cap("Schematic of the City of Monash. Not to scale.",330,592,"rgba(159,182,198,.7)")}
+var ZN=[["Downtown commercial",205,335,120,95,1,40,36,35,90],["Beach Blvd corridor",365,60,44,400,1,35,24,25,75],["High-density residential",222,170,90,130,1,35,22,15,65],["Industrial",60,45,170,105,1,40,14,10,55],["Low-density residential",430,60,185,270,0,50,0,0,0],["Low-density residential",45,185,180,115,0,20,0,0,0],["Parks and wetlands",440,365,170,130,0,20,0,0,0]];
+var CP=(function(){var r=rng(21),out=[],id=0;ZN.forEach(function(z){for(var i=0;i<z[6];i++){id++;var dev=i<z[7];out.push({id:id,zone:z[0],pri:z[5],dev:dev,x:z[1]+6+r()*(z[3]-12),y:z[2]+6+r()*(z[4]-12),fill:dev?Math.round(z[8]+r()*(z[9]-z[8])):0,sed:r()<0.3,dmg:false,bw:false,low:false,job:0})}});
+ var ind=out.filter(function(p){return p.dev&&p.zone==="Industrial"});ind[3].dmg=true;ind[9].dmg=true;ind[3].fill=0;ind[9].fill=0;
+ out.filter(function(p){return p.dev&&p.fill>60}).sort(function(a,b){return Math.abs(a.x-348)-Math.abs(b.x-348)}).slice(0,2).forEach(function(p){p.bw=true});
+ out.filter(function(p){return p.zone==="Beach Blvd corridor"&&p.dev&&p.y>300}).slice(0,3).forEach(function(p){p.low=true});return out})();
+var CDEV=CP.filter(function(p){return p.dev}),CFLAG=CDEV.filter(function(p){return p.fill>60}),CSED=CFLAG.filter(function(p){return p.sed}),CBW=CP.filter(function(p){return p.bw}),CDMG=CP.filter(function(p){return p.dmg});
+var CJ=CFLAG.filter(function(p){return!p.bw}).sort(function(a,b){return b.fill-a.fill});CJ.forEach(function(p,i){p.job=i+1});
+var CPRI=CP.filter(function(p){return p.pri}).length,CDAYS=Math.max(0,Math.ceil((new Date(2030,11,2)-new Date())/864e5));
+var EVC=[
+["SYS","Test zone loaded: "+CP.length+" storm drain inlets, "+CPRI+" draining priority land uses. "+CDEV.length+" have a certified full-capture device with a StormPuck. Every reading is simulated.",function(s){}],
+["E1","Baseline set for each device. Downtown devices fill fastest and industrial ones slowest.",function(s,k){s.base=k}],
+["E3",CFLAG.length+" devices are over 60% full. A full screen stops capturing and can back water onto the street.",function(s,k){s.blkAt=k}],
+["E5","At "+CSED.length+" of them the load is mostly sediment and leaves. Logged separately from trash for the annual assessment.",function(s,k){s.sedAt=k}],
+["E7","Two devices dropped to empty with no service logged: HB-"+ids(CDMG).replace(" and "," and HB-")+". Possible dislodged screen or bypass. Inspect.",function(s,k){s.assetAt=k}],
+["E2","Forecast: the first wet-season storm reaches the zone in about three days.",function(s,k){s.stormAt=k}],
+["E6","Three low points on the Beach Boulevard corridor pond first if their devices are full.",function(s,k){s.flashAt=k}],
+["E4","To E3: a high tide submerges the channel outfall on the same day. Devices HB-"+ids(CBW).replace(" and "," and HB-")+" beside the channel read high from backwater, not trash.",function(s,k){s.creekAt=k}],
+["E3","Agreed. Both flags withdrawn and logged as tidal.",function(s,k){s.wdAt=k}],
+["E8","Ranked. "+CJ.length+" devices to service before the storm and 2 to inspect. The rest stay on the routine round.",function(s,k){s.rankAt=k}],
+["E8","Record drafted for the stormwater manager: "+CDEV.length+" of "+CPRI+" priority inlets have full capture and "+(CPRI-CDEV.length)+" remain for the Track 1 schedule. Each service adds a before-and-after fill reading.",function(s,k){s.hold=true}],
+["DO","Reviewed. Service list approved and dispatched. The report waits for my sign-off after the storm.",function(s,k){s.signed=true}],
+["SYS","Simulated: crews service "+CJ.length+" devices. "+CJ.length+" before-and-after records created.",function(s,k){s.cleanAt=k}],
+["SYS","Simulated: the storm passes with no device over 60% full of debris. The records are ready for the annual report.",function(s,k){s.outAt=k}]];
+function drawC(s){var a,ta=al(s.creekAt);g.clearRect(0,0,W,H);g.lineCap="round";
+ path([[0,330],[420,600],[0,600]],1);g.fillStyle="rgba(52,207,208,"+(0.12+0.16*ta)+")";g.fill();g.strokeStyle="rgba(52,207,208,.6)";g.lineWidth=1.5;line([0,330],[420,600]);cap("Pacific Ocean",40,520,"rgba(52,207,208,.85)");
+ g.strokeStyle="rgba(52,207,208,"+(0.45+0.5*ta)+")";g.lineWidth=3+2.5*ta;line([348,40],[348,553]);cap("Flood channel",356,548,"rgba(52,207,208,.85)");
+ ZN.forEach(function(z){g.fillStyle=z[5]?"rgba(52,207,208,.07)":"rgba(159,182,198,.04)";g.strokeStyle=z[5]?"rgba(52,207,208,.5)":"rgba(31,76,107,1)";g.lineWidth=1;g.fillRect(z[1],z[2],z[3],z[4]);g.strokeRect(z[1]+.5,z[2]+.5,z[3],z[4]);
+  if(z[5])cap(z[0],z[1]-(z[3]<60?12:0),z[2]-6,"rgba(52,207,208,.85)");else cap(z[0],z[1]+6,z[2]+14,"rgba(159,182,198,.6)")});
+ a=al(s.stormAt);if(a>0&&s.outAt<0){g.fillStyle="rgba(111,168,255,"+(0.10*a)+")";g.fillRect(0,0,W,H);label("storm · about 3 days",[250,8],"#6FA8FF",0,0)}
+ if(s.outAt>=0)label("storm passed",[250,8],"#6FA8FF",0,0);
+ var lit=s.base>=0,la=al(s.blkAt),sa=al(s.sedAt),fa=al(s.assetAt),lo=al(s.flashAt),wa=al(s.wdAt),ra=al(s.rankAt),ca=al(s.cleanAt);
+ CP.forEach(function(p,n){if(!p.pri){dot(p.x,p.y,1.8,"#35566D");return}
+  if(!p.dev){g.strokeStyle="rgba(242,180,65,.55)";g.lineWidth=1;g.strokeRect(p.x-3,p.y-3,6,6);return}
+  var on=lit&&(s.base<cur||n<CP.length*t);g.fillStyle=on?"#9FB6C6":"#35566D";g.fillRect(p.x-3,p.y-3,6,6);
+  if(lo>0&&p.low){g.strokeStyle="rgba(242,136,222,"+lo+")";g.lineWidth=1.4;g.strokeRect(p.x-6.5,p.y-6.5,13,13)}
+  if(p.dmg&&fa>0)cross(p.x,p.y,fa);
+  if(p.fill>60&&la>0){var wd=p.bw&&wa>0;g.fillStyle=wd?rgba("#34CFD0",la):rgba("#F2B441",la);g.fillRect(p.x-4,p.y-4,8,8);if(p.sed&&sa>0&&!wd){g.fillStyle="rgba(200,149,107,"+sa+")";g.fillRect(p.x-2,p.y-11,4,5)}}
+  if(p.job&&ra>0)ring(p.x,p.y,8,"rgba(255,255,255,"+ra+")",1.3);
+  if(p.job&&ca>0){g.fillStyle=rgba("#7EE2A8",ca);g.fillRect(p.x-4,p.y-4,8,8)}});
+ if(s.creekAt>=0&&s.wdAt<0)CBW.forEach(function(p){ring(p.x,p.y,11+2*Math.sin(Date.now()/260),"#fff",1.5)});
+ cap("Schematic of the Huntington Beach test zone. Not to scale.",8,596,"rgba(159,182,198,.7)")}
+function gate(s){return s.signed?["ok","Approved by duty officer. Dispatched."]:s.hold?["","Holding for staff sign-off. Nothing dispatched."]:["","Draft. Not yet offered for sign-off."]}
+function vl(s){return s.signed?"LIST APPROVED":s.hold?"AWAITING SIGN-OFF":"RUN IN PROGRESS"}
+var SCN={
+concept:{h1:"An empty catchment. Eight experts. <span>One model.</span>",lede:"A simulated run of the Mixture-of-Experts design ahead of one storm. Each expert reads the same StormPuck network, posts to one shared channel, and the governor turns it into a single service list that staff approve.",
+ EV:EVA,init:function(){return{base:-1,blk:{},blkAt:-1,sed:[],sedAt:-1,assetAt:-1,rank:null,stormAt:-1,flashAt:-1,tideAt:-1,wdAt:-1,topAt:-1,focus:0,hold:false,signed:false}},draw:drawA,
+ key:[["#F2B441","blockage"],["#C8956B","sediment"],["#FF6B5E","asset fault"],["#F288DE","ponds first"],["#34CFD0","tide"],["#6FA8FF","rain cell"]],
+ CH:[["Baseline held for every pit","48 / 48",1],["Storm path matched to laterals","A to C",6],["Tide readings separated from debris","pit 44",10],["Top job set against tide and storm","pit 18",12],["No pit cleared on a faulty reading","pit 7",13],["Staff sign-off before dispatch","signed",15]],
+ stats:function(s){var f=(s.blkAt>=0?6:0)+(s.sedAt>=0?3:0)+(s.assetAt>=0?2:0)+(s.flashAt>=0?2:0);return[[s.base>=0?48:0,"pits baselined"],[f,"flags raised"],[s.wdAt>=0?1:0,"flag withdrawn"],[s.rank?s.rank.length:0,"jobs on the list"],[s.signed?1:0,"staff sign-off"]]},
+ jobs:function(s){return s.rank?{items:s.rank.map(function(r){return J[r]}),more:""}:null},
+ vr:function(s){return(s.wdAt>=0?1:0)+" FLAG WITHDRAWN"},focus:function(s){return s.focus},
+ notes:"<p><b>One trade-off, settled in the channel.</b> The tidal expert told the storm expert the outfall would be locked. The governor moved pit 18 from third to first.</p><p><b>One flag withdrawn.</b> An 80% reading at pit 44 was tide backwater, not debris. A single-purpose fill sensor would have sent a crew.</p><p><b>One person decides.</b> Nothing reaches a crew or the public until staff sign off.</p><p>The data here is invented to illustrate the design. It is not a record of a live site, and Meridian's outputs are operational intelligence, not engineering design.</p>"},
+monash:{h1:"City of Monash. 300 pits. <span>One storm.</span>",lede:"The same eight experts on a schematic of the City of Monash, with 300 simulated pits and a rain band crossing from the west. Creek backwater stands in for tide.",
+ EV:EVM,init:function(){return{base:-1,blkAt:-1,sedAt:-1,assetAt:-1,stormAt:-1,flashAt:-1,creekAt:-1,wdAt:-1,rankAt:-1,cleanAt:-1,outAt:-1,chk:false,hold:false,signed:false}},draw:drawM,
+ key:[["#F2B441","over half full"],["#C8956B","mostly sediment"],["#FF6B5E","flat sensor / surcharge"],["#F288DE","low point"],["#34CFD0","creek backwater"],["#7EE2A8","cleaned"]],
+ CH:[["Baseline held for every pit","300 / 300",1],["Rain band matched to suburbs","west",5],["Creek backwater separated from debris",MBW.length+" pits",8],["Flat sensors kept out of the ranking","3",10],["Staff sign-off before dispatch","signed",12],["Cleans finished before the band",MJ.length+" / "+MJ.length,13]],
+ stats:function(s){var f=(s.blkAt>=0?MFLAG.length:0)+(s.assetAt>=0?3:0)+(s.flashAt>=0?MLOW.length:0);return[[s.base>=0?300:0,"pits baselined"],[f,"flags raised"],[s.wdAt>=0?MBW.length:0,"flags withdrawn"],[s.rankAt>=0?MJ.length+(s.chk?3:0):0,"jobs on the list"],[s.outAt>=0?MW+" / "+MWO:"–","pits surcharging, with and without cleans"]]},
+ jobs:function(s){return s.rankAt<0?null:{items:MJ.slice(0,6).map(function(p){return["Pit "+pad(p.id)+" · "+p.sub,p.fill+"% full"+(p.sed?", mostly sediment":"")+(p.low?", low point":"")+". Clean before the band."]}),more:"and "+(MJ.length-6)+" more cleans"+(s.chk?", plus 3 sensor checks":"")+"."}},
+ vr:function(s){return(s.wdAt>=0?MBW.length:0)+" FLAGS WITHDRAWN"},focus:function(s){return s.creekAt>=0&&s.wdAt<0||s.outAt>=0},
+ notes:"<p><b>What is real.</b> Matter has run a sensor estate in City of Monash pits since 2022.</p><p><b>What is simulated.</b> The 300 pit positions, every reading, the forecast, the crew response and the storm outcome. The base map is real; the pits placed on it are illustrative, not survey data.</p><p><b>The comparison.</b> The surcharge counts come from a simple rule written into this page, not from a hydraulic model. They show the logic of acting before the rain. They are not a measured result.</p><p>Using the Monash name in external material needs the council's agreement.</p>"},
+california:{h1:"Huntington Beach test zone. <span>The 2030 trash rule.</span>",lede:"The experts working alongside California's Trash Provisions. Certified full-capture devices deliver the compliance. Meridian shows which are filling, ranks the cleaning, and writes the service record.",
+ EV:EVC,init:function(){return{base:-1,blkAt:-1,sedAt:-1,assetAt:-1,stormAt:-1,flashAt:-1,creekAt:-1,wdAt:-1,rankAt:-1,cleanAt:-1,outAt:-1,hold:false,signed:false}},draw:drawC,
+ key:[["#3E8DD6","priority land use (blue block)"],["#9FB6C6","device fitted"],["#F2B441","over 60% full / no device yet (outline)"],["#C8956B","sediment and leaves"],["#FF6B5E","possible bypass"],["#34CFD0","tide backwater"],["#7EE2A8","serviced"]],
+ CH:[["Every device has a baseline",CDEV.length+" / "+CDEV.length,1],["Trash separated from sediment and leaves",CSED.length+" devices",3],["Tide backwater separated from trash",CBW.length+" devices",8],["Staff sign-off before dispatch","signed",11],["Devices serviced before the storm",CJ.length+" / "+CJ.length,12],["Before-and-after record per service",CJ.length+" records",12]],
+ stats:function(s){return[[CPRI,"priority inlets"],[CDEV.length+" ("+Math.round(CDEV.length/CPRI*100)+"%)","with full capture"],[s.rankAt>=0?CJ.length:0,"to service before rain"],[s.cleanAt>=0?CJ.length:0,"service records"],[CDAYS,"days to 2 December 2030"]]},
+ jobs:function(s){return s.rankAt<0?null:{items:CJ.slice(0,6).map(function(p){return["Device HB-"+pad(p.id)+" · "+p.zone,p.fill+"% full"+(p.sed?", mostly sediment and leaves":"")+(p.low?", low point":"")+". Service before the storm."]}),more:"and "+(CJ.length-6)+" more services, plus 2 inspections."}},
+ vr:function(s){return CDEV.length+" / "+CPRI+" PRIORITY INLETS CAPTURED"},focus:function(s){return s.creekAt>=0&&s.wdAt<0},
+ notesH:"Rule and response",
+ notes:"<table class=\"rule\"><tr><th>The Trash Provisions ask</th><th>In this run</th></tr><tr><td>Track 1: install, operate and maintain full-capture systems on every storm drain that takes runoff from priority land uses</td><td>Map of which priority inlets have a device and which are still to do</td></tr><tr><td>A full-capture system traps all particles of 5 mm or more at the one-year, one-hour storm flow</td><td>The certified device does this. Meridian does not</td></tr><tr><td>Operate and maintain</td><td>Fill reading per device, a ranked cleaning list, and a before-and-after record for each service</td></tr><tr><td>Full compliance by 2 December 2030</td><td>Running count of priority inlets captured against the date</td></tr></table><p>Huntington Beach is the chosen test zone. The inlets, land-use blocks, device counts and readings are invented and placed on the real base map for illustration only. No regulator has been asked whether sensor records satisfy a maintenance duty.</p><p>Sources: <a href=\"https://www.waterboards.ca.gov/water_issues/programs/stormwater/trash_implementation.html\">State Water Board trash implementation</a> and <a href=\"https://www.waterboards.ca.gov/water_issues/programs/stormwater/docs/phase_ii_municipal/h-trash.pdf\">draft Small MS4 permit, Attachment H</a>.</p>"}};
+// ---------- Mapbox layer for the Monash and Huntington Beach tabs
+var C={base:"#9FC3E6",off:"#2A4A66",amber:"#F2B441",sed:"#C8956B",red:"#FF6B5E",pink:"#F288DE",tide:"#34CFD0",green:"#7EE2A8",rain:"#6FA8FF",blue:"#3E8DD6",clear:"rgba(0,0,0,0)"};
+// Real suburb centres; each simulated pit keeps its offset from its suburb (about 23 m per schematic pixel)
+var SLL=[[145.098,-37.887],[145.104,-37.866],[145.129,-37.876],[145.164,-37.878],[145.189,-37.908],[145.168,-37.927],[145.142,-37.904],[145.123,-37.917],[145.088,-37.899],[145.113,-37.900],[145.104,-37.910],[145.077,-37.896],[145.097,-37.932]];
+MP.forEach(function(p){var k=0;SUB.forEach(function(b,i){if(b[0]===p.sub)k=i});var b=SUB[k];p.ll=[SLL[k][0]+(p.x-b[1])*0.000262,SLL[k][1]-(p.y-b[2])*0.000207]});
+function hb(x,y){return[-118.02+x/640*0.08,33.70-y/600*0.06]}
+CP.forEach(function(p){p.ll=hb(p.x,p.y)});
+var GEO={
+ monash:{cam:{center:[145.128,-37.902],zoom:12.55,pitch:58,bearing:-18},
+  creeks:[[[145.172,-37.884],[145.150,-37.887],[145.128,-37.889],[145.108,-37.888],[145.090,-37.886],[145.066,-37.879]],[[145.200,-37.862],[145.206,-37.900],[145.193,-37.942]],[[145.084,-37.850],[145.072,-37.864],[145.058,-37.877]]],
+  main:0},
+ california:{cam:{center:[-117.992,33.668],zoom:13.35,pitch:58,bearing:-24},
+  creeks:[[hb(348,40),hb(348,553)]],main:0}};
+function poly(r){return{type:"Feature",geometry:{type:"Polygon",coordinates:[r.concat([r[0]])]},properties:{}}}
+function rect(a,b,c,d){return[[a,b],[c,b],[c,d],[a,d]]}
+var map=null,mapReady=false,mapFailed=false,mapKey="",markKey="",marks=[],hasPulse=false;
+function useMap(){return sc!==SCN.concept&&!mapFailed&&window.mapboxgl&&/^pk\./.test(MAPBOX_TOKEN)}
+function initMap(){if(map)return;mapboxgl.accessToken=MAPBOX_TOKEN;
+ var g0=GEO[curKey]||GEO.monash;
+ try{map=new mapboxgl.Map({container:"map",style:"mapbox://styles/mapbox/standard",config:{basemap:{lightPreset:"night",showPointOfInterestLabels:false,showTransitLabels:false}},center:g0.cam.center,zoom:g0.cam.zoom,pitch:g0.cam.pitch,bearing:g0.cam.bearing,antialias:true,cooperativeGestures:true})}catch(e){mapFailed=true;showViz();return}
+ map.addControl(new mapboxgl.NavigationControl({visualizePitch:true}),"top-right");
+ map.on("error",function(e){var st=e&&e.error&&e.error.status;if(st===401||st===403){mapFailed=true;showViz();draw()}});
+ map.on("style.load",function(){
+  var E={"fill-emissive-strength":1},src=function(id){map.addSource(id,{type:"geojson",data:{type:"FeatureCollection",features:[]}})};
+  ["zones","band","creeks","pits"].forEach(src);
+  map.addLayer({id:"band",type:"fill",source:"band",slot:"middle",paint:{"fill-color":C.rain,"fill-opacity":["get","o"],"fill-emissive-strength":1}});
+  map.addLayer({id:"zones",type:"fill",source:"zones",slot:"middle",paint:{"fill-color":["get","c"],"fill-opacity":["get","o"],"fill-emissive-strength":1}});
+  map.addLayer({id:"zones-line",type:"line",source:"zones",slot:"middle",paint:{"line-color":["get","lc"],"line-width":1.2,"line-emissive-strength":1}});
+  map.addLayer({id:"creeks",type:"line",source:"creeks",slot:"middle",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":C.tide,"line-width":["get","w"],"line-opacity":["get","o"],"line-blur":0.5,"line-emissive-strength":1}});
+  var R=function(m){return["interpolate",["linear"],["zoom"],11,["*",["get",m],0.7],16,["*",["get",m],2.2]]};
+  map.addLayer({id:"pulse",type:"circle",source:"pits",slot:"top",filter:["!=",["get","pul"],""],paint:{"circle-radius":12,"circle-color":C.clear,"circle-stroke-color":["get","pul"],"circle-stroke-width":2,"circle-emissive-strength":1,"circle-pitch-alignment":"map"}});
+  map.addLayer({id:"ring",type:"circle",source:"pits",slot:"top",filter:["!=",["get","ring"],""],paint:{"circle-radius":R("rr"),"circle-color":C.clear,"circle-stroke-color":["get","ring"],"circle-stroke-width":1.4,"circle-emissive-strength":1,"circle-pitch-alignment":"map"}});
+  map.addLayer({id:"pits",type:"circle",source:"pits",slot:"top",paint:{"circle-radius":R("r"),"circle-color":["get","c"],"circle-stroke-color":["get","sc"],"circle-stroke-width":["get","sw"],"circle-blur":0.1,"circle-emissive-strength":1,"circle-pitch-alignment":"map"}});
+  mapReady=true;mapKey="";draw()})}
+function F(ll,pr){return{type:"Feature",geometry:{type:"Point",coordinates:ll},properties:pr}}
+function pitFeats(s,key){var lit=s.base>=0,la=al(s.blkAt),sa=al(s.sedAt),fa=al(s.assetAt),lo=al(s.flashAt),wa=al(s.wdAt),ra=al(s.rankAt),ca=al(s.cleanAt),oa=al(s.outAt),pend=s.creekAt>=0&&s.wdAt<0,out=[];
+ if(key==="monash")MP.forEach(function(p,n){var q={c:(lit&&(s.base<cur||n<300*t))?C.base:C.off,r:3,rr:6,sc:C.clear,sw:0,ring:"",pul:""};
+  if(p.flat&&fa>0){q.c=C.red;q.sc="#fff";q.sw=1}
+  if(p.fill>50&&!p.flat&&la>0){var wd=p.bw&&wa>0;q.c=wd?C.tide:C.amber;q.r=4.4;if(p.sed&&sa>0&&!wd){q.sc=C.sed;q.sw=2.2}}
+  if(lo>0&&p.low&&p.e>0.8)q.ring=C.pink;
+  if(p.job&&ra>0)q.ring="#FFFFFF";
+  if(p.job&&ca>0){q.c=C.green;q.sw=0}
+  if(oa>0&&p.sur1){q.c=C.red;q.r=4.6;q.pul=C.red}
+  if(pend&&p.bw)q.pul="#FFFFFF";
+  out.push(F(p.ll,q))});
+ else CP.forEach(function(p,n){var q={c:C.off,r:2,rr:6,sc:C.clear,sw:0,ring:"",pul:""};
+  if(p.pri&&!p.dev){q.c=C.clear;q.r=3;q.sc=C.amber;q.sw=1.2}
+  else if(p.pri){q.c=(lit&&(s.base<cur||n<CP.length*t))?C.base:C.off;q.r=3.2;
+   if(lo>0&&p.low)q.ring=C.pink;
+   if(p.dmg&&fa>0){q.c=C.red;q.sc="#fff";q.sw=1}
+   if(p.fill>60&&la>0){var wd=p.bw&&wa>0;q.c=wd?C.tide:C.amber;q.r=4.4;if(p.sed&&sa>0&&!wd){q.sc=C.sed;q.sw=2.2}}
+   if(p.job&&ra>0)q.ring="#FFFFFF";
+   if(p.job&&ca>0){q.c=C.green;q.sw=0}
+   if(pend&&p.bw)q.pul="#FFFFFF"}
+  out.push(F(p.ll,q))});
+ return out}
+function mlab(txt,ll,col){var el=document.createElement("div");el.className="mlab";el.textContent=txt;el.style.color=col;el.style.borderColor=col;return new mapboxgl.Marker({element:el,anchor:"bottom-left",offset:[6,-6]}).setLngLat(ll).addTo(map)}
+function drawMap(s){if(!mapReady)return;var key=curKey,G=GEO[key],k=key+":"+cur+":"+Math.round(t*12);
+ if(k!==mapKey){mapKey=k;var sa=al(s.stormAt),ca=al(s.creekAt),band=[],zones=[],cr=[];
+  if(key==="monash"){if(sa>0){var kk=s.outAt>=0?0.45:1;for(var i=0;i<5;i++){var f=poly(rect(145.040+i*0.022,-37.850,145.062+i*0.022,-37.952));f.properties.o=0.26*sa*kk*(1-i/5);band.push(f)}}
+   G.creeks.forEach(function(l,i){cr.push({type:"Feature",geometry:{type:"LineString",coordinates:l},properties:{w:i===0?2+3*ca:1.8,o:i===0?0.5+0.5*ca:0.5}})})}
+  else{if(sa>0&&s.outAt<0){var f2=poly(rect(-118.03,33.71,-117.94,33.635));f2.properties.o=0.12*sa;band.push(f2)}
+   ZN.forEach(function(z){var a=hb(z[1],z[2]),b=hb(z[1]+z[3],z[2]+z[4]),f3=poly(rect(a[0],a[1],b[0],b[1]));f3.properties={c:z[5]?C.blue:"#9FC3E6",o:z[5]?0.16:0.03,lc:z[5]?"rgba(62,141,214,.85)":"rgba(159,195,230,.25)"};zones.push(f3)});
+   cr.push({type:"Feature",geometry:{type:"LineString",coordinates:G.creeks[0]},properties:{w:3+2.5*ca,o:0.5+0.5*ca}})}
+  map.getSource("band").setData({type:"FeatureCollection",features:band});map.getSource("zones").setData({type:"FeatureCollection",features:zones});
+  map.getSource("creeks").setData({type:"FeatureCollection",features:cr});
+  var pf=pitFeats(s,key);hasPulse=pf.some(function(f){return f.properties.pul});map.getSource("pits").setData({type:"FeatureCollection",features:pf});
+  if(markKey!==key+":"+cur){markKey=key+":"+cur;marks.forEach(function(m){m.remove()});marks=[];
+  if(key==="monash"){marks.push(mlab("Scotchmans Ck",[145.118,-37.8885],C.tide));
+   if(sa>0)marks.push(mlab(s.outAt>=0?"Rain band passed":"Rain band · about 5 h",[145.050,-37.856],C.rain))}
+  else{ZN.forEach(function(z){if(z[5])marks.push(mlab(z[0],hb(z[1],z[2]),"#8EC2F2"))});marks.push(mlab("Flood channel",hb(348,540),C.tide));
+   if(sa>0)marks.push(mlab(s.outAt>=0?"Storm passed":"Storm · about 3 days",hb(470,40),C.rain))}}}
+ if(hasPulse){var ph=Date.now()/250;map.setPaintProperty("pulse","circle-radius",11+4*Math.sin(ph));map.setPaintProperty("pulse","circle-stroke-opacity",0.55+0.45*Math.cos(ph))}}
+function showViz(){var m=useMap();$("cv").hidden=m;$("map").hidden=!m;$("viz").classList.toggle("is-map",!!m);
+ if(m){if(!map)initMap();else{map.resize();var c=GEO[curKey].cam;map.flyTo({center:c.center,zoom:c.zoom,pitch:c.pitch,bearing:c.bearing,duration:reduce?0:1600,essential:true});mapKey="";markKey=""}}
+ $("maphint").hidden=!(sc!==SCN.concept&&!m);if(!m)fit()}
+
+function build(k){var s=sc.init();for(var i=0;i<=k;i++){sc.EV[i][2](s,i)}return s}
+var curKey="concept";
+function draw(){var s=build(cur);if(useMap())drawMap(s);else sc.draw(s)}
+function fit(){if(useMap()){if(map)map.resize();draw();return}var r=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth||W;cv.width=Math.round(w*r);cv.height=Math.round(w*H/W*r);g.setTransform(cv.width/W,0,0,cv.width/W,0,0);draw()}
+var log=$("log"),leg=$("legend"),chk=$("checks"),SHORT={E1:"Baseline",E2:"Storm",E3:"Blockage",E4:"Tidal",E5:"Sediment",E6:"Flash",E7:"Assets",E8:"Governor"},E8=["E1","E2","E3","E4","E5","E6","E7","E8"];
+E8.forEach(function(k){var d=document.createElement("div");d.className="ex";d.id="x-"+k;d.style.color=EX[k][2];d.title=k+" "+EX[k][0]+": "+EX[k][1];d.innerHTML='<i style="background:'+EX[k][2]+'"></i><span>'+SHORT[k]+'</span>';leg.appendChild(d)});
+function load(key){sc=SCN[key];curKey=key;N=sc.EV.length;cur=N-1;playing=false;
+ ["concept","monash","california"].forEach(function(k){$("t-"+k).setAttribute("aria-selected",k===key?"true":"false")});
+ $("h1").innerHTML=sc.h1;$("lede").textContent=sc.lede;$("notes").innerHTML=sc.notes;$("notes-h").textContent=sc.notesH||"What this run shows";
+ log.innerHTML="";sc.EV.forEach(function(e){var x=EX[e[0]],li=document.createElement("li");li.innerHTML='<span class="tag" style="background:'+x[2]+'">'+(e[0]==="DO"?"STAFF":e[0]==="SYS"?"MODEL":e[0])+'</span><span class="who">'+x[0]+'</span><p></p>';li.querySelector("p").textContent=e[1];log.appendChild(li)});
+ chk.innerHTML="";sc.CH.forEach(function(c){var li=document.createElement("li");li.innerHTML="<i>✓</i><span></span><em></em>";li.querySelector("span").textContent=c[0];li.querySelector("em").textContent=c[1];chk.appendChild(li)});
+ $("key").innerHTML=sc.key.map(function(k){return'<span><i style="background:'+k[0]+'"></i>'+k[1]+'</span>'}).join("");
+ showViz();go(N-1,false)}
+function dom(){var s=build(cur),k;
+ [].forEach.call(log.children,function(li,n){li.hidden=n>cur;li.className=n===cur?"now":""});
+ if(log.children[cur])log.scrollTop=log.children[cur].offsetTop-log.offsetTop-60;
+ var seen={};for(k=0;k<=cur;k++)seen[sc.EV[k][0]]=1;E8.forEach(function(e){$("x-"+e).className="ex"+(seen[e]?" on":"")+(sc.EV[cur][0]===e?" now":"")});
+ [].forEach.call(chk.children,function(li,n){li.className=cur>=sc.CH[n][2]?"ok":""});
+ $("stats").innerHTML=sc.stats(s).map(function(x){return'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("");
+ var jobs=$("jobs"),j=sc.jobs(s);jobs.innerHTML="";$("more").textContent=j?j.more:"";
+ if(!j){jobs.innerHTML='<li style="display:block;color:var(--soft)">No list yet. The governor ranks once the experts have reported.</li>'}
+ else j.items.forEach(function(r,n){var li=document.createElement("li");li.innerHTML='<span class="n">'+(n+1)+'</span><span><b></b><small></small></span>';li.querySelector("b").textContent=r[0];li.querySelector("small").textContent=r[1];jobs.appendChild(li)});
+ var gt=gate(s);$("gate").className="gate "+gt[0];$("gate-t").textContent=gt[1];$("v-l").textContent=vl(s);$("v-r").textContent=sc.vr(s);
+ $("pos").textContent="Step "+(cur+1)+" of "+N;$("play").textContent=playing?"Pause":(cur===N-1?"Play from empty":"Play")}
+function go(k,anim){cur=Math.max(0,Math.min(N-1,k));t=anim&&!reduce?0:1;t0=performance.now();dom();draw()}
+function tick(now){if(t<1){t=Math.min(1,(now-t0)/1100);draw()}else if(sc.focus(build(cur))){draw()}
+ if(playing&&now-t0>DUR){if(cur<N-1){go(cur+1,true)}else{playing=false;dom()}}requestAnimationFrame(tick)}
+$("play").onclick=function(){if(playing){playing=false;dom();return}playing=true;go(cur===N-1?0:cur,true)};
+$("back").onclick=function(){playing=false;go(cur-1,false)};
+$("next").onclick=function(){playing=false;go(cur+1,true)};
+["concept","monash","california"].forEach(function(k){$("t-"+k).onclick=function(){location.hash=k;load(k)}});
+document.addEventListener("keydown",function(e){if(e.target.tagName==="BUTTON")return;if(e.key==="ArrowRight"){playing=false;go(cur+1,true)}if(e.key==="ArrowLeft"){playing=false;go(cur-1,false)}});
+window.addEventListener("resize",fit);window.addEventListener("hashchange",function(){var k=location.hash.slice(1);if(SCN[k]&&SCN[k]!==sc)load(k)});
+load(SCN[location.hash.slice(1)]?location.hash.slice(1):"concept");fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
